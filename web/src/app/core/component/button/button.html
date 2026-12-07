@@ -1,0 +1,15 @@
+<button
+  class="button"
+  [class.button--full]="fullWidth()"
+  [class.button--secondary]="variant() === 'secondary'"
+  [type]="type()"
+  [disabled]="disabled() || loading()"
+  [attr.aria-busy]="loading()"
+>
+  @if (loading()) {
+    <span class="button__spinner" aria-hidden="true"></span>
+    <span class="visually-hidden">Chargement</span>
+  }
+  <span [class.button__content--hidden]="loading()"><ng-content /></span>
+</button>
+

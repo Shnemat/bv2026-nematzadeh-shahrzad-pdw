@@ -1,5 +1,6 @@
 import { NavigationEnd, NavigationError, NavigationSkipped, Router, Event } from '@angular/router';
 import { filter, firstValueFrom, take } from 'rxjs';
+
 import { AuthService } from '@auth/service';
 import { LoaderStatus } from '@core/data';
 import { LoaderService } from '@core/service';

@@ -1,84 +1,50 @@
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
-import { of } from 'rxjs';
+import {
+  ActivatedRouteSnapshot,
+  RouterStateSnapshot,
+  Router,
+  UrlTree,
+  provideRouter,
+} from '@angular/router';
+import { of, firstValueFrom, isObservable } from 'rxjs';
 
-import { authGuard } from './auth.guard';
 import { AuthService } from '../service/auth.service';
 import { AuthStatus } from '../data/enum/auth-status.enum';
-import { AppRoutes } from '@core/data';
+import { authGuard } from './auth.guard';
 
 describe('authGuard', () => {
-  let authService: {
-    status: ReturnType<typeof vi.fn>;
-    restoreSession: ReturnType<typeof vi.fn>;
-  };
-
-  let router: {
-    createUrlTree: ReturnType<typeof vi.fn>;
-  };
-
-  const state = {
-    url: '/dashboard',
-  } as RouterStateSnapshot;
-
-  beforeEach(() => {
-    authService = {
-      status: vi.fn(),
-      restoreSession: vi.fn(),
-    };
-
-    router = {
-      createUrlTree: vi.fn().mockReturnValue('login-url-tree'),
-    };
-
+  async function run(status: AuthStatus, restored = false) {
     TestBed.configureTestingModule({
       providers: [
-        { provide: AuthService, useValue: authService },
-        { provide: Router, useValue: router },
+        provideRouter([]),
+        {
+          provide: AuthService,
+          useValue: {
+            status: () => status,
+            restoreSession: () => of(restored),
+          },
+        },
       ],
     });
-  });
-
-  it('autorise un utilisateur authentifié', () => {
-    authService.status.mockReturnValue(AuthStatus.Authenticated);
 
     const result = TestBed.runInInjectionContext(() =>
-      authGuard({} as ActivatedRouteSnapshot, state),
+      authGuard({} as ActivatedRouteSnapshot, { url: '/private' } as RouterStateSnapshot),
     );
 
-    expect(result).toBe(true);
-    expect(router.createUrlTree).not.toHaveBeenCalled();
-  });
+    return isObservable(result) ? firstValueFrom(result) : await result;
+  }
 
-  it('redirige un utilisateur non authentifié vers la connexion', () => {
-    authService.status.mockReturnValue(AuthStatus.Unauthenticated);
+  it('allows the expected session state', async () =>
+    expect(await run(AuthStatus.Authenticated)).toBe(true));
 
-    const result = TestBed.runInInjectionContext(() =>
-      authGuard({} as ActivatedRouteSnapshot, state),
+  it('redirects the opposite session state', async () => {
+    const result = await run(AuthStatus.Unauthenticated);
+    expect(result instanceof UrlTree).toBe(true);
+    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe(
+      '/auth/login?returnUrl=%2Fprivate',
     );
-
-    expect(result).toBe('login-url-tree');
-    expect(router.createUrlTree).toHaveBeenCalledWith([AppRoutes.AUTH_LOGIN], {
-      queryParams: { returnUrl: '/dashboard' },
-    });
   });
 
-  it('restaure la session avant de décider', () => {
-    authService.status.mockReturnValue(AuthStatus.Unknown);
-    authService.restoreSession.mockReturnValue(of(true));
-
-    const result = TestBed.runInInjectionContext(() =>
-      authGuard({} as ActivatedRouteSnapshot, state),
-    );
-
-    expect(authService.restoreSession).toHaveBeenCalled();
-
-    if (result instanceof Object && 'subscribe' in result) {
-      result.subscribe((value) => {
-        expect(value).toBe(true);
-      });
-    } else {
-      throw new Error('Le guard devait retourner un Observable');
-    }
-  });
+  it('waits for unknown session restoration', async () =>
+    expect(await run(AuthStatus.Unknown, true)).toBe(true));
 });

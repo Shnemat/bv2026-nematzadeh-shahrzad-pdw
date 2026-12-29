@@ -6,13 +6,18 @@ export const routes: Routes = [
   {
     path: AppNode.AUTH,
     canActivate: [guestGuard],
-    loadChildren: () => import('@auth/auth.routes').then((route) => route.authRoutes),
+    loadChildren: () =>
+      import('@auth/auth.routes').then((route) => route.authRoutes),
   },
   {
     path: AppNode.DEFAULT,
     canActivate: [authGuard],
     title: 'Accueil — HOOS',
-    loadComponent: () => import('./page').then((page) => page.SessionPage),
+    loadComponent: () =>
+      import('./page').then((page) => page.SessionPage),
   },
-  { path: '**', redirectTo: AppNode.DEFAULT },
+  {
+    path: '**',
+    redirectTo: AppNode.DEFAULT,
+  },
 ];

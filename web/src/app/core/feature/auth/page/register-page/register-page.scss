@@ -1,0 +1,16 @@
+.auth-card {
+  width: min(100% - 32px, 440px);
+  margin: 48px auto;
+  padding: 32px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin-bottom: 12px;
+}
+
+p {
+  color: #666;
+}

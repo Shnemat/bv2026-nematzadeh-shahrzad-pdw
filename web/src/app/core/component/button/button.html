@@ -10,6 +10,8 @@
     <span class="button__spinner" aria-hidden="true"></span>
     <span class="visually-hidden">Chargement</span>
   }
-  <span [class.button__content--hidden]="loading()"><ng-content /></span>
-</button>
 
+  <span [class.button__content--hidden]="loading()">
+    <ng-content />
+  </span>
+</button>

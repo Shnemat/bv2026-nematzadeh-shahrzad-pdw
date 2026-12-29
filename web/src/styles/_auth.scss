@@ -1,0 +1,67 @@
+.auth-card {
+  width: min(100% - 32px, 480px);
+  margin: 60px auto;
+  padding: 40px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  box-sizing: border-box;
+}
+
+.auth-card__brand {
+  margin-bottom: 24px;
+}
+
+.auth-card__logo {
+  display: inline-block;
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.auth-card h1 {
+  margin: 0 0 12px;
+  color: var(--color-primary);
+  font-family: var(--font-family-heading);
+  font-size: 2rem;
+}
+
+.auth-card__description {
+  margin-bottom: 28px;
+  color: var(--color-text-muted);
+  line-height: var(--line-height-base);
+}
+
+.auth-card form {
+  margin-top: 28px;
+}
+
+.auth-card a {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-card a:hover {
+  text-decoration: underline;
+}
+
+.auth-card app-button {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.auth-card__register {
+  margin-top: 28px;
+  color: var(--color-text-muted);
+}
+
+.auth-card__security {
+  margin-top: 32px;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}

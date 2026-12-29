@@ -1,0 +1,65 @@
+
+<section class="auth-card">
+  <div class="auth-card__brand">
+    <span class="auth-card__dot auth-card__dot--one"></span>
+    <span class="auth-card__dot auth-card__dot--two"></span>
+    <span class="auth-card__logo">HOOS</span>
+  </div>
+
+  <h1>Bon retour parmi nous</h1>
+  <p class="auth-card__description">
+    Connectez-vous pour accéder à votre espace HOOS.
+  </p>
+
+  @if (registered) {
+    <p>Votre inscription est réussie. Vous pouvez vous connecter.</p>
+  }
+
+  <app-alert [message]="formError()" />
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <app-form-field label="Adresse e-mail" [error]="emailError()">
+      <input
+        id="login-email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        placeholder="vous@exemple.be"
+      />
+    </app-form-field>
+
+    <app-form-field label="Mot de passe" [error]="passwordError()">
+      <div class="password-field">
+        <input
+          id="login-password"
+          [type]="passwordVisible() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="current-password"
+        />
+
+        <button
+          type="button"
+          class="password-field__toggle"
+          (click)="togglePasswordVisibility()"
+          [attr.aria-label]="passwordVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+        >
+          {{ passwordVisible() ? 'Masquer' : 'Afficher' }}
+        </button>
+      </div>
+    </app-form-field>
+
+    <app-button type="submit" [loading]="loading()" [disabled]="loading()">
+      Se connecter
+    </app-button>
+  </form>
+
+  <p class="auth-card__register">
+    Pas encore de compte ?
+    <a [routerLink]="AppRoutes.AUTH_REGISTER">Créer un compte</a>
+  </p>
+
+  <p class="auth-card__security">
+    Vos données sont protégées et votre connexion est sécurisée.
+  </p>
+</section>
+

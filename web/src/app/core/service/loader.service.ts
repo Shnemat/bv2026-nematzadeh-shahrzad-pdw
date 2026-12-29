@@ -17,6 +17,7 @@ export class LoaderService {
   readonly isLoading = computed(() => {
     const status = this.statusState();
     return status !== LoaderStatus.Idle && status !== LoaderStatus.Ready;
+
   });
 
   readonly message = computed(() => LOADER_MESSAGES[this.statusState()]);

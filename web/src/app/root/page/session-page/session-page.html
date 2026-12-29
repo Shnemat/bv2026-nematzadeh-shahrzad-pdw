@@ -1,10 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Title</title>
-</head>
-<body>
-
-</body>
-</html>
+<main>
+  <h1>Bienvenue dans HOOS</h1>
+  <p>Session authentifiée : {{ auth.session()?.email ?? auth.session()?.accountId }}</p>
+  <app-button [loading]="loading()" (click)="logout()">
+    Se déconnecter
+  </app-button>
+</main>

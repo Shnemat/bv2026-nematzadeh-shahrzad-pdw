@@ -1,0 +1,20 @@
+<div class="notification-outlet" aria-live="polite">
+  @for (item of items(); track item.id) {
+    <div
+      class="notification"
+      [class.notification--error]="item.tone === 'error'"
+      [class.notification--success]="item.tone === 'success'"
+      role="alert"
+    >
+      <span>{{ item.message }}</span>
+
+      <button
+        type="button"
+        aria-label="Fermer la notification"
+        (click)="dismiss(item.id)"
+      >
+        ×
+      </button>
+    </div>
+  }
+</div>
